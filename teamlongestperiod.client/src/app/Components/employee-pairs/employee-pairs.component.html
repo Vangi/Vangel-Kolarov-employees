@@ -1,0 +1,28 @@
+<div class="container">
+  <h2>TASK: Pair of employees who have worked together</h2>
+
+  <input type="file" accept=".csv,text/csv" (change)="onFileSelected($event)" />
+
+  <div *ngIf="loading">Parsing…</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="topPairTitle" class="title">{{ topPairTitle }}</div>
+
+  <table *ngIf="data?.length" class="grid">
+    <thead>
+      <tr>
+        <th>Employee ID #1</th>
+        <th>Employee ID #2</th>
+        <th>Project ID</th>
+        <th>Days worked</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of data">
+        <td>{{ row.empId1 }}</td>
+        <td>{{ row.empId2 }}</td>
+        <td>{{ row.projectId }}</td>
+        <td>{{ row.daysWorked }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

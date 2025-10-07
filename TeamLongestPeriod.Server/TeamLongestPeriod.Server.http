@@ -1,0 +1,6 @@
+@TeamLongestPeriod.Server_HostAddress = http://localhost:5116
+
+GET {{TeamLongestPeriod.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
